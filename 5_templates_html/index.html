@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pet Name Generator</title>
+</head>
+<body>
+  <h1>Generate Pet Names</h1>
+  
+  <form id="petForm">
+    <label>Animal Type:</label>
+    <input type="text" id="animal_type" name="animal_type" required>
+    <br><br>
+    <label>Pet Color:</label>
+    <input type="text" id="pet_color" name="pet_color" required>
+    <br><br>
+    <button type="submit">Generate</button>
+  </form>
+
+  <h2>Result:</h2>
+  <p id="result"></p>
+
+  <script>
+    document.getElementById("petForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const animal_type = document.getElementById("animal_type").value;
+      const pet_color = document.getElementById("pet_color").value;
+
+      const response = await fetch("http://127.0.0.1:5000/generate-pet-name", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ animal_type, pet_color })
+      });
+
+      const data = await response.json();
+      document.getElementById("result").innerText = data.names;
+    });
+  </script>
+</body>
+</html>
